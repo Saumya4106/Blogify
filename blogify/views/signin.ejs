@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title>Signin</title>
+  </head>
+  <body>
+    <%- include('./partials/nav') %>
+
+    <main class="container page-shell auth-page">
+      <section class="auth-card">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Sign in to Blogify</h1>
+        <p class="auth-intro">Pick up where you left off and explore the latest stories.</p>
+        <form action="/user/signin" method="post">
+        <div class="mb-3">
+          <label for="exampleInputEmail1" class="form-label"
+            >Email address</label
+          >
+          <input
+            type="email"
+            name="email"
+            class="form-control"
+            id="exampleInputEmail1"
+            aria-describedby="emailHelp"
+          />
+          <div id="emailHelp" class="form-text">
+            We'll never share your email with anyone else.
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="exampleInputPassword1" class="form-label">Password</label>
+          <input
+            name="password"
+            type="password"
+            class="form-control"
+            id="exampleInputPassword1"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+        <p class="auth-switch">New to Blogify? <a href="/user/signup">Create an account</a></p>
+      </section>
+    </main>
+
+    <%- include('./partials/scripts') %>
+  </body>
+</html>

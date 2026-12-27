@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title>Blogify — Stories worth sharing</title>
+  </head>
+  <body>
+    <%- include('./partials/nav') %>
+
+    <main class="container page-shell home-page">
+      <section class="home-hero">
+        <p class="eyebrow">A space for good ideas</p>
+        <h1>Stories worth <span>sharing.</span></h1>
+        <p class="hero-copy">
+          Discover fresh perspectives, thoughtful ideas, and stories from the
+          Blogify community.
+        </p>
+        <% if (locals.user) { %>
+        <a href="/blog/add-new" class="btn btn-primary">Write a story</a>
+        <% } else { %>
+        <a href="/user/signup" class="btn btn-primary">Join the community</a>
+        <% } %>
+      </section>
+
+      <section class="feed-section" aria-labelledby="feed-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Explore</p>
+            <h2 id="feed-title">Latest stories</h2>
+          </div>
+          <span class="story-count"><%= blogs.length %> stories</span>
+        </div>
+        <% if (blogs.length) { %>
+        <div class="blog-grid">
+        <% blogs.forEach(blog => { %>
+          <article class="blog-card">
+            <a class="blog-card-image" href="/blog/<%= blog._id %>" aria-label="Read <%= blog.title %>">
+              <img src="<%= blog.coverImageURL %>" alt="Cover for <%= blog.title %>" />
+            </a>
+            <div class="blog-card-content">
+              <p class="eyebrow">From the community</p>
+              <h3><a href="/blog/<%= blog._id %>"><%= blog.title %></a></h3>
+              <a href="/blog/<%= blog._id %>" class="read-link">Read story <span aria-hidden="true">→</span></a>
+              <p class="blog-card-likes"><span aria-hidden="true">♥</span> <%= blog.likesCount || 0 %> likes</p>
+            </div>
+          </article>
+        <% }) %>
+        </div>
+        <% } else { %>
+        <div class="empty-state">
+          <h3>Your next favorite story starts here.</h3>
+          <p>There are no posts yet. Be the first to share an idea.</p>
+          <% if (locals.user) { %>
+          <a href="/blog/add-new" class="btn btn-primary">Write the first story</a>
+          <% } else { %>
+          <a href="/user/signup" class="btn btn-primary">Create an account</a>
+          <% } %>
+        </div>
+        <% } %>
+      </section>
+    </main>
+
+    <%- include('./partials/scripts') %>
+  </body>
+</html>

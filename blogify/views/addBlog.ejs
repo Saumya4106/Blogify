@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title>Add New Blog</title>
+  </head>
+  <body>
+    <%- include('./partials/nav') %>
+
+    <main class="container page-shell form-page">
+      <header class="form-heading">
+        <p class="eyebrow">Make it yours</p>
+        <h1>Write a story</h1>
+        <p>Put your ideas into words and share them with the community.</p>
+      </header>
+      <form class="editor-card" action="/blog" method="post" enctype="multipart/form-data">
+        <div class="mb-4">
+          <label for="coverImage" class="form-label">Cover Image</label>
+          <input
+            type="file"
+            class="form-control"
+            id="coverImage"
+            name="coverImage"
+            aria-describedby="coverImage"
+          />
+        </div>
+        <div class="mb-4">
+          <label for="title" class="form-label">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            id="title"
+            name="title"
+            aria-describedby="title"
+          />
+        </div>
+        <div class="mb-4">
+          <label for="body">Body</label>
+          <textarea name="body" class="form-control" id="body"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary">Publish story</button>
+          <a class="cancel-link" href="/">Cancel</a>
+        </div>
+      </form>
+    </main>
+
+    <%- include('./partials/scripts') %>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+const { Schema, model } = require("mongoose");
+
+const blogSchema = new Schema(
+  {
+    title: {
+      type: String,
+      required: true,
+    },
+    body: {
+      type: String,
+      required: true,
+    },
+    coverImageURL: {
+      type: String,
+      required: false,
+    },
+    likesCount: {
+      type: Number,
+      default: 0,
+      min: 0,
+    },
+    likedBy: {
+      type: [String],
+      default: [],
+    },
+    createdBy: {
+      type: Schema.Types.ObjectId,
+      ref: "user",
+    },
+  },
+  { timestamps: true }
+);
+
+const Blog = model("blog", blogSchema);
+
+module.exports = Blog;
